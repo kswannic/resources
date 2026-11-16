@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="format-detection" content="telephone=no">
+<title>Holiday Calendar 2027 — Kerala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#16202e; --muted:#667085; --line:#e4e7ec; --soft:#f0f2f5;
+  --navy:#14284b; --navy2:#1f3a68;
+  --red:#d42a2a; --red-t:#fdecec; --orange:#e8780c; --orange-t:#fff2e3; --green:#23864a; --green-t:#e7f5ec;
+  --violet:#6b4fd8; --sel:#2563eb;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0}
+
+/* Header */
+/* Page background: soft colour glows + fine dot grid (fixed layer, works on iOS) */
+body{background:#eef1f6;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 8% 12%,rgba(37,99,235,.10),transparent 62%),
+    radial-gradient(760px 480px at 96% 30%,rgba(212,42,42,.08),transparent 60%),
+    radial-gradient(820px 560px at 40% 105%,rgba(35,134,74,.10),transparent 62%),
+    radial-gradient(600px 420px at 80% 95%,rgba(232,120,12,.08),transparent 60%),
+    linear-gradient(180deg,#f4f6fa,#eaeef5)}
+body::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(20,40,75,.11) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.35) 70%,rgba(0,0,0,.6));mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.35) 70%,rgba(0,0,0,.6))}
+
+header{position:relative;overflow:hidden;color:#fff;padding:26px 16px 22px;isolation:isolate;
+  background:
+    radial-gradient(520px 260px at 88% -10%,rgba(232,120,12,.38),transparent 65%),
+    radial-gradient(480px 300px at -5% 110%,rgba(35,134,74,.40),transparent 65%),
+    radial-gradient(420px 240px at 55% 120%,rgba(212,42,42,.30),transparent 65%),
+    linear-gradient(135deg,#0c1a35 0%,#16305a 55%,#1f4278 100%)}
+header::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:36px 36px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 120% at 70% 0%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 90% 120% at 70% 0%,#000 30%,transparent 80%)}
+header::after{content:"2027";position:absolute;z-index:-1;right:-10px;top:-34px;font-family:Manrope,sans-serif;font-weight:800;font-size:210px;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10);pointer-events:none}
+header .accent{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:1;background:linear-gradient(90deg,var(--red) 0 33.3%,var(--orange) 33.3% 66.6%,var(--green) 66.6%)}
+.wrap{max-width:1280px;margin:0 auto}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:600}
+h1{font-size:30px;font-weight:800;letter-spacing:-.01em;line-height:1.1;margin-top:4px}
+h1 span{opacity:.55;font-weight:700}
+.stats{display:flex;gap:18px;font-size:13px}
+.stats b{display:block;font-family:Manrope;font-size:20px;line-height:1.1}
+.stats div{opacity:.92}
+
+/* Search */
+.search{position:relative;margin-top:16px;display:flex;gap:8px}
+.sbox{flex:1;display:flex;align-items:center;background:#fff;border-radius:12px;padding:0 6px 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.sbox svg{flex:none;color:#98a2b3}
+.sbox input[type=text]{flex:1;border:0;outline:0;padding:12px 10px;background:transparent;color:var(--ink);min-width:0}
+.datebox{flex:none;display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:0 6px 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.12);color:var(--navy);cursor:pointer}
+.datebox input{border:0;outline:0;background:transparent;font-weight:600;font-size:14px;color:var(--ink);padding:11px 2px;min-width:0;cursor:pointer}
+.datebox input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7}
+.datebox button{border:0;background:var(--navy);color:#fff;font-weight:700;font-size:13px;border-radius:8px;padding:7px 12px;cursor:pointer}
+.results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.18);z-index:30;max-height:320px;overflow:auto;display:none}
+.results.on{display:block}
+.results button{display:flex;width:100%;text-align:left;gap:10px;align-items:center;border:0;background:none;padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--soft)}
+.results button:hover,.results button.act{background:var(--soft)}
+.results .d{font-weight:600;min-width:92px;font-size:13px}
+.results .n{font-size:14px;flex:1}
+.results .empty{padding:14px;color:var(--muted);font-size:14px}
+
+/* Tabs + legend */
+.bar{position:sticky;top:0;z-index:20;background:rgba(244,246,250,.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid rgba(20,40,75,.08);box-shadow:0 4px 18px -12px rgba(20,40,75,.25)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{padding:8px 13px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.tabs a.on{background:var(--navy);color:#fff}
+.legend{display:flex;gap:12px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:4px;display:inline-block}
+.sw.r{background:var(--red)}.sw.o{background:var(--orange)}.sw.g{background:var(--green)}
+.sw.v{width:7px;height:7px;border-radius:50%;background:var(--violet)}
+
+main{padding:18px 16px 60px}
+.view{display:none}.view.on{display:block}
+
+/* Month grid */
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.month{background:var(--card);border:1px solid rgba(20,40,75,.07);box-shadow:0 1px 2px rgba(20,40,75,.04),0 8px 24px -14px rgba(20,40,75,.18);border-radius:var(--r);padding:14px 14px 12px;scroll-margin-top:70px}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.mhead h2{font-size:17px;font-weight:800}
+.mhead small{color:var(--muted);font-size:12px;white-space:nowrap}
+.month.current:not(.th) .mhead{flex-wrap:wrap;row-gap:4px}
+.month.current:not(.th) .mhead h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.month.current .curbadge{margin-left:0}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.wd{font-size:11px;font-weight:600;color:var(--muted);padding:4px 0;text-transform:uppercase;letter-spacing:.04em}
+.wd.sun{color:var(--red)}
+.day{position:relative;aspect-ratio:1/1;max-height:46px;display:flex;align-items:center;justify-content:center;border-radius:9px;border:0;background:none;cursor:pointer;font-weight:500;font-size:14px;padding:0;transition:transform .08s}
+.day:hover{background:var(--soft)}
+.day:active{transform:scale(.94)}
+.day.wk{color:var(--red);background:var(--red-t)}
+.day.s{background:var(--red);color:#fff;font-weight:700}
+.day.c{background:var(--orange);color:#fff;font-weight:700}
+.day.g{background:var(--green);color:#fff;font-weight:700}
+.day.ret::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 1.5px #fff}
+.day.rng{outline:2.5px solid var(--sel);outline-offset:1px;z-index:1}
+.day.rng.lv{outline-style:dashed}
+.opt .go{font-size:12px;font-weight:700;color:var(--sel);white-space:nowrap}
+.blist-day{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft);cursor:pointer}
+.blist-day .bd{width:40px;text-align:center;border-radius:8px;padding:4px 0;font-weight:800;font-family:Manrope;line-height:1.05;font-size:15px}
+.blist-day .bd i{display:block;font-style:normal;font-size:10px;font-weight:600;opacity:.85}
+.blist-day .bd.off{background:var(--red);color:#fff}
+.blist-day .bd.offc{background:var(--orange);color:#fff}
+.blist-day .bd.lv{background:#fff;border:1.5px dashed #98a2b3}
+.blist-day .bd.lv.rh{border-color:var(--green);color:var(--green);background:var(--green-t)}
+.blist-day b{font-size:14px;display:block}
+.blist-day small{color:var(--muted);font-size:12.5px}
+.day.hit{outline:3px solid var(--sel);outline-offset:1px;animation:pulse 1.2s ease 2}
+@keyframes pulse{50%{outline-color:rgba(37,99,235,.25)}}
+.mlist{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line);font-size:13px}
+.mlist li{display:flex;gap:8px;padding:2px 0;align-items:baseline}
+.mlist .dd{font-weight:700;min-width:22px;text-align:right}
+.mlist .dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.mlist .nm{color:#344054}
+.mlist .none{color:var(--muted)}
+
+
+/* ---------- Festive month themes ---------- */
+.month.th{position:relative;overflow:hidden}
+.month.th .mhead{position:relative;margin:-14px -14px 12px;padding:16px 16px 14px;min-height:92px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;overflow:hidden;isolation:isolate}
+.month.th .mhead h2{font-size:22px;position:relative;z-index:2}
+.month.th .mhead small{position:relative;z-index:2}
+.month.th .tagline{position:relative;z-index:2;max-width:calc(100% - 100px);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.month.th .deco{position:absolute;z-index:1;pointer-events:none}
+
+/* Onam — kasavu cream + gold border, pookalam */
+.month.th-onam{border-color:#e6cf8a;background:linear-gradient(180deg,#fffaf0 0,#fff 180px)}
+.month.th-onam .mhead{background:
+   radial-gradient(160px 120px at 92% 20%,rgba(255,196,0,.25),transparent 70%),
+   linear-gradient(135deg,#fdf3d6,#f9e7b5);
+   border-bottom:5px double #c9a227;color:#1f5a2e}
+.month.th-onam .mhead small{color:#7a6320}
+.month.th-onam .tagline{color:#b7791f}
+.month.th-onam .deco{right:-26px;top:-26px;width:132px;height:132px;animation:spin 60s linear infinite}
+.month.th-onam .leaf{position:absolute;left:-10px;bottom:-14px;width:120px;opacity:.18;z-index:1;transform:rotate(-12deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Ramadan / Eid — deep teal night, crescent, lantern, lattice */
+.month.th-eid{border-color:#9fc7c7;background:linear-gradient(180deg,#f2f9f8 0,#fff 180px)}
+.month.th-eid .mhead{color:#fff;background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M20 4l4.7 11.3L36 20l-11.3 4.7L20 36l-4.7-11.3L4 20l11.3-4.7z'/%3E%3Crect x='11' y='11' width='18' height='18' transform='rotate(45 20 20)'/%3E%3C/g%3E%3C/svg%3E"),
+   radial-gradient(200px 140px at 85% 10%,rgba(240,200,90,.28),transparent 70%),
+   linear-gradient(140deg,#0a3b45,#11606e 60%,#167a85)}
+.month.th-eid .mhead small{color:rgba(255,255,255,.75)}
+.month.th-eid .tagline{color:#f3cf6b}
+.month.th-eid .deco{right:6px;top:0;width:118px;height:92px}
+
+/* Christmas — wine red, pine tree, star, snow */
+.month.th-xmas{border-color:#e7b3bd;background:linear-gradient(180deg,#fff6f7 0,#fff 180px)}
+.month.th-xmas .mhead{color:#fff;background:
+   radial-gradient(circle at 20% 30%,rgba(255,255,255,.55) 0 1.2px,transparent 1.6px) 0 0/34px 30px,
+   radial-gradient(circle at 70% 70%,rgba(255,255,255,.4) 0 1px,transparent 1.4px) 0 0/26px 24px,
+   radial-gradient(200px 140px at 88% 0%,rgba(255,215,120,.3),transparent 70%),
+   linear-gradient(140deg,#6d1028,#9e1d38 55%,#b8283f)}
+.month.th-xmas .mhead small{color:rgba(255,255,255,.78)}
+.month.th-xmas .tagline{color:#ffd877}
+.month.th-xmas .deco{right:8px;bottom:-2px;width:112px;height:96px}
+.month.th-xmas::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(135deg,#b8283f 0 8px,#fff 8px 16px,#1f6b45 16px 24px,#fff 24px 32px)}
+@media (prefers-reduced-motion:reduce){.month.th-onam .deco{animation:none}}
+
+
+/* ---------- Menu ---------- */
+.barright{display:flex;align-items:center;gap:14px;flex:none}
+.bar .wrap{flex-wrap:nowrap}
+.tabs{flex:1;min-width:0}
+.menubtn{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.menubtn:hover,.menubtn[aria-expanded="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cmenu{position:fixed;z-index:60;min-width:270px;max-width:calc(100vw - 24px);background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(16,24,40,.28),0 0 0 1px rgba(16,24,40,.06);padding:6px;display:none;animation:pop .14s ease}
+.cmenu.on{display:block}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.cmenu a,.cmenu button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:14px}
+.cmenu a:hover,.cmenu button:hover,.cmenu a:focus-visible,.cmenu button:focus-visible{background:var(--soft);outline:none}
+.cmenu .ic{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.cmenu .ic.pdf{background:#fdecec;color:var(--red)}.cmenu .ic.cal{background:#e8f0fe;color:var(--sel)}.cmenu .ic.prn{background:var(--soft);color:#344054}.cmenu .ic.now{background:#efeafe;color:var(--violet)}
+.cmenu b{display:block;font-weight:600;font-size:14px}
+.cmenu small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.cmenu hr{border:0;border-top:1px solid var(--soft);margin:4px 6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#16202e;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* ---------- Current month / today ---------- */
+.month.current{outline:3px solid var(--sel);outline-offset:3px}
+.curbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fff;background:var(--sel);padding:3px 8px;border-radius:999px;letter-spacing:.02em;margin-left:8px;vertical-align:middle;position:relative;z-index:2}
+.curbadge::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.6s ease infinite}
+@keyframes blink{50%{opacity:.3}}
+.day.today{box-shadow:inset 0 0 0 2.5px var(--sel);font-weight:800;color:var(--sel)}
+.day.today::before{content:"";position:absolute;top:-3px;right:-3px;bottom:-3px;left:-3px;border-radius:12px;border:2px solid var(--sel);opacity:0;animation:todayPulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes todayPulse{0%{opacity:.7;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.day.today::before{animation:none}}
+.todaypill{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--sel);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.day.today.s,.day.today.c,.day.today.g{box-shadow:inset 0 0 0 2.5px #fff,0 0 0 2.5px var(--sel)}
+
+
+/* New Year — midnight plum, fireworks, confetti */
+.month.th-ny{border-color:#c9b6f0;background:linear-gradient(180deg,#f7f3ff 0,#fff 180px)}
+.month.th-ny .mhead{color:#fff;background:
+   radial-gradient(220px 150px at 85% 0%,rgba(255,200,90,.32),transparent 70%),
+   linear-gradient(140deg,#1d1250,#3b1f78 55%,#6a2c8f)}
+.month.th-ny .mhead small{color:rgba(255,255,255,.78)}
+.month.th-ny .tagline{color:#ffd166}
+.month.th-ny .deco{right:0;top:0;width:126px;height:96px}
+.month.th-ny .deco .fw{transform-origin:center;transform-box:fill-box;animation:burst 3.2s ease-out infinite}
+.month.th-ny .deco .fw2{animation-delay:1.1s}.month.th-ny .deco .fw3{animation-delay:2.1s}
+@keyframes burst{0%{transform:scale(.3);opacity:0}15%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:0}}
+.month.th-ny::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#ffd166,#ff7ab6,#7ee0ff,#a78bfa,#ffd166)}
+@media (prefers-reduced-motion:reduce){.month.th-ny .deco .fw{animation:none}}
+
+
+/* ---------- Cross-browser safety ---------- */
+:root{color-scheme:light}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,.row,.opt,.mlist li,.blist-day,.datebox{-webkit-tap-highlight-color:rgba(37,99,235,.12);touch-action:manipulation}
+@supports not (aspect-ratio:1/1){.day{height:40px}}
+.datebox input{-webkit-appearance:none;appearance:none;min-height:40px;line-height:1.2}
+@media(max-width:600px){.sbox input[type=text],.datebox input{font-size:16px}}
+body.noscroll{overflow:hidden}
+
+
+/* Star / snow / lantern animations (Ramadan + Christmas) */
+.month.th .deco .tw{transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite}
+.month.th .deco .tw.big{animation:twinkleBig 3s ease-in-out infinite}
+.month.th .deco .glow{transform-box:fill-box;transform-origin:center;animation:glow 3s ease-in-out infinite}
+.month.th .deco .flake{transform-box:fill-box;transform-origin:center;animation:flake 6s linear infinite}
+.month.th .deco .lt{animation:lights 2s ease-in-out infinite}
+.month.th .deco .sway{transform-origin:96px 0;animation:sway 4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:1}45%{transform:scale(.45);opacity:.35}55%{transform:scale(.5);opacity:.4}}
+@keyframes twinkleBig{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 2px #ffd877)}50%{transform:scale(1.18) rotate(8deg);filter:drop-shadow(0 0 6px #ffd877)}}
+@keyframes glow{0%,100%{transform:scale(.8);opacity:.15}50%{transform:scale(1.2);opacity:.45}}
+@keyframes flake{0%{transform:rotate(0) scale(1);opacity:.85}50%{transform:rotate(180deg) scale(.8);opacity:.45}100%{transform:rotate(360deg) scale(1);opacity:.85}}
+@keyframes lights{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.month.th .deco .tw,.month.th .deco .glow,.month.th .deco .flake,.month.th .deco .lt,.month.th .deco .sway{animation:none}}
+
+footer p{margin:0}
+footer .credit{margin-top:10px;padding-top:12px;border-top:1px solid rgba(20,40,75,.08);display:inline-block;font-size:12.5px;color:#475467;letter-spacing:.01em}
+footer .credit b{color:var(--navy);font-weight:700;white-space:nowrap}
+/* Lists */
+.panel{background:var(--card);border:1px solid rgba(20,40,75,.07);box-shadow:0 1px 2px rgba(20,40,75,.04),0 10px 30px -16px rgba(20,40,75,.2);border-radius:var(--r);overflow:hidden;width:100%}
+.phead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.phead h2{font-size:18px}
+.phead p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:#344054}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.mgroup{padding:8px 18px 4px;font-family:Manrope;font-weight:800;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;background:var(--soft)}
+.row{display:flex;align-items:center;gap:14px;padding:11px 18px;border-top:1px solid var(--soft);cursor:pointer}
+.row:hover{background:#fafbfc}
+.date-tile{flex:none;width:46px;text-align:center;border-radius:10px;padding:5px 0;color:#fff;line-height:1.05}
+.date-tile b{display:block;font-family:Manrope;font-size:18px}
+.date-tile i{font-style:normal;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;opacity:.9}
+.bg-s{background:var(--red)}.bg-c{background:var(--orange)}.bg-g{background:var(--green)}.bg-v{background:var(--violet)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:600;font-size:14.5px}
+.row .t small{color:var(--muted);font-size:12.5px}
+.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.tag.s{background:var(--red-t);color:var(--red)}.tag.c{background:var(--orange-t);color:#b45c06}.tag.g{background:var(--green-t);color:var(--green)}.tag.v{background:#efeafe;color:var(--violet)}
+.tag.x{background:var(--soft);color:var(--muted)}
+
+/* Long breaks */
+.bk{padding:16px 18px;border-top:1px solid var(--line)}
+.bk:first-of-type{border-top:0}
+.bk h3{font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bk .why{color:var(--muted);font-size:13px;margin:3px 0 10px}
+.opt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer}
+.opt:hover{border-color:#c7cdd6}
+.opt .big{font-family:Manrope;font-weight:800;font-size:20px;min-width:66px}
+.opt .big small{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-top:-2px}
+.opt .rng{flex:1;min-width:150px;font-size:14px}
+.opt .rng small{display:block;color:var(--muted);font-size:12.5px}
+.strip{display:flex;gap:3px;flex-wrap:wrap}
+.strip span{width:30px;height:34px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1}
+.strip span i{font-style:normal;font-size:9px;font-weight:600;opacity:.8;margin-top:2px}
+.strip .o{background:var(--red);color:#fff}
+.strip .oc{background:var(--orange);color:#fff}
+.strip .l{background:#fff;border:1.5px dashed #98a2b3;color:#344054}
+.strip .l.rh{border-color:var(--green);color:var(--green);background:var(--green-t)}
+.badge0{background:var(--green-t);color:var(--green);font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px}
+.note{font-size:12.5px;color:var(--muted);padding:12px 18px;background:var(--soft);border-top:1px solid var(--line)}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+.toggle input{width:16px;height:16px;accent-color:var(--navy)}
+
+/* Sheet */
+.scrim{position:fixed;top:0;right:0;bottom:0;left:0;cursor:pointer;-webkit-tap-highlight-color:transparent;background:rgba(16,24,40,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{cursor:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:8px 20px 24px;max-height:85vh;overflow:auto;animation:up .2s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.5}}
+@media(min-width:700px){.scrim{align-items:center}.sheet{border-radius:20px}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 12px}
+.sh-top{display:flex;align-items:center;gap:14px}
+.bigtile{width:64px;height:64px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;flex:none;line-height:1}
+.bigtile b{font-family:Manrope;font-size:26px}
+.bigtile i{font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:3px;opacity:.9}
+.sh-top h3{font-size:19px}
+.sh-top p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.close{margin-left:auto;align-self:flex-start;border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+.items{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.item .sw{margin-top:4px;flex:none}
+.item b{display:block;font-size:14.5px}
+.item small{color:var(--muted);font-size:12.5px;display:block}
+.ichips{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.item.top{outline:2px solid currentColor}
+.shnav{display:flex;justify-content:space-between;margin-top:16px;gap:8px}
+.shnav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-weight:600;cursor:pointer;font-size:13.5px}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 30px}
+
+@media(max-width:600px){
+  h1{font-size:25px}
+  header::after{font-size:130px;top:-18px;right:-14px}
+  .stats{gap:14px}
+  .stats b{font-size:17px}
+  .months{grid-template-columns:1fr}
+  .day{max-height:none;font-size:15px}
+  .legend{display:none}
+  .row{padding:11px 14px;gap:11px}
+  .phead,.bk{padding-left:14px;padding-right:14px}
+  .tags{max-width:90px}
+  .search{flex-wrap:wrap}
+  .datebox{flex:1 1 100%}
+  .datebox input{flex:1}
+}
+.legend-m{display:none;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin:0 0 12px}
+.legend-m span{display:inline-flex;align-items:center;gap:5px}
+@media(max-width:600px){.legend-m{display:flex}}
+@media print{.menubtn,.cmenu,.toast{display:none!important}.month.current{outline:none}.curbadge{display:none}body::before,body::after,header::before,header::after{display:none}header .search,.bar,.scrim{display:none!important}.month{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <span class="accent" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="eyebrow">Kerala · Government Holidays</div>
+        <h1>Calendar <span>2027</span></h1>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="search">
+      <div class="sbox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="q" placeholder="Search a date (15/08, 2 Oct) or holiday (Onam)" autocomplete="off" aria-label="Search by date or holiday">
+
+      </div>
+      <label class="datebox" title="Pick a date">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <input type="date" id="picker" min="2027-01-01" max="2027-12-31" value="2027-01-01" aria-label="Pick a date">
+        <button type="button" id="gobtn">Go</button>
+      </label>
+      <div class="results" id="results" role="listbox"></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <nav class="tabs">
+      <a href="#calendar" data-v="calendar">Calendar</a>
+      <a href="#holidays" data-v="holidays">Holiday list</a>
+      <a href="#breaks" data-v="breaks">Long breaks</a>
+      <a href="#retirements" data-v="retirements">Retirements</a>
+    </nav>
+    <div class="barright">
+    <div class="legend">
+        <span><i class="sw r"></i>State</span>
+        <span><i class="sw o"></i>Central</span>
+        <span><i class="sw g"></i>Restricted</span>
+        <span><i class="sw v"></i>Retirement</span>
+      </div>
+      <button class="menubtn" id="menubtn" aria-label="More options" aria-haspopup="menu" aria-expanded="false" title="More options">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="view" id="v-calendar">
+    <div class="legend-m">
+      <span><i class="sw r"></i>State</span><span><i class="sw o"></i>Central</span><span><i class="sw g"></i>Restricted</span><span><i class="sw v"></i>Retirement</span>
+    </div>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section class="view" id="v-holidays">
+    <div class="panel">
+      <div class="phead">
+        <div><h2>All holidays · 2027</h2><p>Listed holidays only. Sundays and second Saturdays are state holidays too.</p></div>
+        <div class="filters" id="hfilters">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="s"><i class="sw r"></i>State</button>
+          <button class="chip" data-f="c"><i class="sw o"></i>Central</button>
+          <button class="chip" data-f="g"><i class="sw g"></i>Restricted</button>
+        </div>
+      </div>
+      <div id="hlist"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-breaks">
+    <div class="panel">
+      <div class="phead">
+        <div><h2>Continuous holiday suggestions</h2><p>Ways to join holidays, Sundays and second Saturdays into longer breaks using a few leave days.</p></div>
+        <label class="toggle"><input type="checkbox" id="inclC"> Also count Central holidays as off</label>
+      </div>
+      <div id="blist"></div>
+      <div class="note"><b>How to read:</b> red boxes are off days, dashed boxes are leave days you'd take. A <span style="color:var(--green);font-weight:700">green dashed</span> box is a Restricted Holiday — you can use an RH there instead of a leave day.</div>
+    </div>
+  </section>
+
+  <section class="view" id="v-retirements">
+    <div class="panel">
+      <div class="phead"><div><h2>Retirements · 2027</h2><p>Marked on the calendar with a violet dot.</p></div></div>
+      <div id="rlist"></div>
+    </div>
+  </section>
+</main>
+<footer><p class="fnote">Holiday data from the 2027 State, Central and Restricted holiday lists. Where categories overlap, colour priority is State, then Restricted, then Central.</p><p class="credit">Designed and deployed by <b>NIC KSWAN Executive body 2026</b></p></footer>
+
+<div class="cmenu" id="cmenu" role="menu" aria-label="Calendar options">
+  <a href="2027.pdf" target="_blank" rel="noopener" role="menuitem" id="mPdf">
+    <span class="ic pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9.5 15.5 12 18l2.5-2.5"/></svg></span>
+    <span><b>Download PDF calendar</b><small>2027.pdf</small></span></a>
+  <button role="menuitem" id="mIcs">
+    <span class="ic cal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></span>
+    <span><b>Save to phone calendar</b><small>iPhone &amp; Android · KSWAN Calendar 2027</small></span></button>
+  <hr>
+  <button role="menuitem" id="mNow">
+    <span class="ic now"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>
+    <span><b>Go to current month</b><small id="mNowSub"></small></span></button>
+  <button role="menuitem" id="mPrint">
+    <span class="ic prn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></span>
+    <span><b>Print calendar</b><small>Clean layout without effects</small></span></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+/* ---------- Data ---------- */
+const STATE=[[1,2,"Mannam Jayanthi"],[1,26,"Republic Day"],[3,6,"Maha Shivratri"],[3,10,"Id-ul-Fitr"],[3,25,"Maundy Thursday"],[3,26,"Good Friday"],[3,28,"Easter"],[4,14,"Dr. B.R. Ambedkar Jayanthi"],[4,15,"Vishu"],[5,1,"May Day"],[5,17,"Bakrid"],[6,15,"Muharram"],[8,2,"Karkadaka Vavu"],[8,14,"Milad-Un-Nabi (Birthday of Prophet Mohammed)"],[8,15,"Independence Day"],[8,24,"Sreekrishna Jayanthi"],[8,28,"Ayyankali Jayanthi"],[9,11,"First Onam"],[9,12,"Thiruvonam"],[9,13,"Third Onam"],[9,14,"Fourth Onam"],[9,15,"Sree Narayana Guru Jayanthi"],[9,22,"Sree Narayana Guru Samadhi Day"],[10,2,"Gandhi Jayanthi"],[10,9,"Mahanavami"],[10,10,"Vijayadasami"],[10,28,"Deepavali"],[12,25,"Christmas"]];
+const CENTRAL=[[1,15,"Pongal"],[1,26,"Republic Day"],[3,10,"Idu'l Fitr (Ramzan)"],[3,26,"Good Friday"],[4,15,"Rama Navami"],[4,19,"Mahavir Jayanti"],[5,17,"Idu'l Zuha (Bakrid)"],[5,20,"Buddha Purnima"],[6,15,"Muharram"],[8,14,"Milad-Un-Nabi (Birthday of Prophet Mohammed)"],[8,15,"Independence Day"],[10,2,"Mahatma Gandhi's Birthday"],[10,8,"Dussehra (Mahanavami)"],[10,9,"Dussehra (Vijaya Dashami)"],[10,29,"Diwali (Deepavali)"],[11,14,"Guru Nanak's Birthday"],[12,25,"Christmas Day"]];
+const RH=[[1,1,"New Year's Day"],[1,2,"Mannam Jayanthi"],[1,14,"Makar Sankranti / Magha Bihu"],[1,15,"Guru Gobind Singh's Birthday"],[2,11,"Basant Panchami / Sri Panchami"],[2,19,"Shivaji Jayanti"],[2,20,"Guru Ravi Das's Birthday"],[3,2,"Birthday of Swami Dayananda Saraswati"],[3,4,"Ayya Vaikunda Swami Jayanthi"],[3,5,"Jamat-Ul-Vida"],[3,6,"Maha Shivratri"],[3,22,"Holika Dahan / Dolyatra"],[3,23,"Holi"],[3,25,"Maundy Thursday"],[3,28,"Easter Sunday"],[4,7,"Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand / 1st Navratra"],[4,14,"Dr. B.R. Ambedkar Jayanthi / Vaisakhi / Vishu / Meshadi (Tamil New Year's Day)"],[4,15,"Vaisakhadi (Bengal) / Bahag Bihu (Assam)"],[5,1,"May Day"],[5,9,"Birthday of Guru Rabindranath Tagore"],[6,16,"Muharram"],[7,5,"Rath Yatra"],[8,2,"Karkadaka Vavu"],[8,15,"Milad-Un-Nabi / Parsi New Year's Day / Navroz"],[8,17,"Raksha Bandhan / Avani Avittom"],[8,24,"Sreekrishna Jayanthi"],[8,25,"Janmashtami (Vaishnav)"],[8,28,"Ayyankali Jayanthi"],[9,4,"Ganesh Chaturthi / Vinayaka Chaturthi"],[9,11,"First Onam"],[9,12,"Onam / Thiru Onam Day"],[9,13,"Third Onam"],[9,14,"Fourth Onam"],[9,15,"Sree Narayana Guru Jayanthi"],[9,17,"Vishwakarma Day"],[9,22,"Sree Narayana Guru Samadhi"],[10,6,"Dussehra (Saptami)"],[10,7,"Dussehra (Mahashtami)"],[10,10,"Dussehra (Vijayadasami)"],[10,15,"Maharishi Valmiki's Birthday"],[10,18,"Karaka Chaturthi (Karwa Chauth)"],[10,28,"Naraka Chaturdasi"],[10,30,"Govardhan Puja"],[10,31,"Bhai Duj"],[11,4,"Pratihar Shashthi / Surya Shashthi (Chhath Puja)"],[11,24,"Guru Teg Bahadur's Martyrdom Day"],[12,12,"Hazarat Ali's Birthday"],[12,24,"Christmas Eve"]];
+const RET=[[1,31,"Mohanan K K","Scientist-F","NIC Alleppey District Centre"],[2,28,"Jayakumar K V","Scientist-E","Kerala State Centre, Thiruvananthapuram"],[4,30,"A. I. Syed Mohammed Nizar","Scientist-E","NIC Cell, Directorate of Enforcement, Kochi"],[4,30,"Santhosh V T","Scientist-G","Kerala State Centre, Thiruvananthapuram"],[4,30,"V. Ramesh","Scientist-E","Regional Application Security and Audit Division, Thiruvananthapuram"],[5,31,"Agi Jacob Kurian V.","Scientist-G","Kerala State Centre, Thiruvananthapuram"],[5,31,"Bindu Sunil Kumar","Scientist-G","Kerala State Centre, Thiruvananthapuram"],[7,31,"J. Violet Crysolyte","Scientist-E","Kerala State Centre, Thiruvananthapuram"]];
+
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MS=MN.map(m=>m.slice(0,3));
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const WDL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const Y=2027;
+
+/* ---------- Build day index ---------- */
+const key=(m,d)=>m*100+d;
+const D={}; // key -> info
+const ALL=[]; // ordered days
+for(let dt=new Date(Y,0,1);dt.getFullYear()===Y;dt.setDate(dt.getDate()+1)){
+  const m=dt.getMonth()+1,d=dt.getDate(),w=dt.getDay();
+  const o={m,d,w,k:key(m,d),idx:ALL.length,s:[],c:[],g:[],ret:[],sun:w===0,sat2:w===6&&d>=8&&d<=14};
+  D[o.k]=o;ALL.push(o);
+}
+STATE.forEach(([m,d,n])=>D[key(m,d)].s.push(n));
+CENTRAL.forEach(([m,d,n])=>D[key(m,d)].c.push(n));
+RH.forEach(([m,d,n])=>D[key(m,d)].g.push(n));
+RET.forEach(([m,d,n,des,pl])=>D[key(m,d)].ret.push({n,des,pl}));
+ALL.forEach(o=>{
+  o.stateOff=o.s.length>0||o.sun||o.sat2;
+  // precedence: State (red) > Sunday / 2nd Saturday (state, red) > Restricted (green) > Central (orange)
+  o.cls=o.s.length?"s":(o.sun||o.sat2)?"wk":o.g.length?"g":o.c.length?"c":"";
+});
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=o=>`${WD[o.w]}, ${o.d} ${MS[o.m-1]}`;
+const fmtLong=o=>`${WDL[o.w]}, ${o.d} ${MN[o.m-1]} ${Y}`;
+const tileBg=o=>o.cls==="s"||o.cls==="wk"?"bg-s":o.cls==="c"?"bg-c":o.cls==="g"?"bg-g":"";
+const norm=n=>n.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+// Merge the same holiday appearing in several lists into one entry with all its types
+function merged(o,types=["s","g","c"]){
+  const out=[];
+  types.forEach(t=>o[t].forEach(n=>{
+    const k=norm(n);
+    const hit=out.find(e=>{const a=norm(e.name);return a===k||(" "+a+" ").includes(" "+k+" ")||(" "+k+" ").includes(" "+a+" ")});
+    if(hit){if(!hit.types.includes(t))hit.types.push(t)}
+    else out.push({name:n,types:[t]});
+  }));
+  return out;
+}
+const TYPE_LABEL={s:"State",c:"Central",g:"Restricted"};
+const chips=types=>types.map(t=>`<span class="tag ${t}">${TYPE_LABEL[t]}</span>`).join("");
+function weekendLabel(o){return o.sun?"Sunday":o.sat2?"Second Saturday":""}
+
+/* ---------- Stats ---------- */
+(function(){
+  const st=ALL.filter(o=>o.stateOff).length;
+  const listed=STATE.length;
+  const ce=CENTRAL.length, rh=RH.length;
+  $("#stats").innerHTML=`<div><b>${st}</b>State off days</div><div><b>${ce}</b>Central</div><div><b>${rh}</b>Restricted</div>`;
+})();
+
+
+/* ---------- Festive decorations (original SVG art) ---------- */
+function petals(n,r,rx,ry,fill){let h="";for(let i=0;i<n;i++){const a=360/n*i;h+=`<ellipse cx="0" cy="${-r}" rx="${rx}" ry="${ry}" fill="${fill}" transform="rotate(${a})"/>`}return h}
+function pookalam(){
+  return `<svg class="deco" viewBox="-50 -50 100 100" aria-hidden="true">
+  ${petals(28,41,4.2,8,"#f59e0b")}
+  <circle r="36" fill="#e1452b"/>
+  ${petals(20,31,4,7,"#fde047")}
+  <circle r="26" fill="#fff7e6"/>
+  ${petals(16,22,3.4,6,"#7c3aed")}
+  <circle r="17" fill="#f97316"/>
+  ${petals(12,13,2.8,5,"#fff3b0")}
+  <circle r="9" fill="#15803d"/>
+  ${petals(8,5,1.8,3.2,"#fde047")}
+  <circle r="2.4" fill="#b91c1c"/></svg>`;
+}
+function leafSvg(){return `<svg class="leaf" viewBox="0 0 120 60" aria-hidden="true"><path d="M2 40C30 6 90 0 118 18 92 40 40 58 2 40z" fill="#15803d"/><path d="M6 39C40 26 80 18 116 18" stroke="#fff" stroke-width="1.4" fill="none"/></svg>`}
+function star(x,y,r,fill,op=1,cls="",delay=0){let p="";for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=`${(x+rr*Math.cos(a)).toFixed(1)},${(y+rr*Math.sin(a)).toFixed(1)} `}return `<polygon class="${cls}" points="${p}" fill="${fill}" opacity="${op}" style="animation-delay:${delay}s"/>`}
+function eidSvg(){
+  return `<svg class="deco" viewBox="0 0 118 92" aria-hidden="true">
+  <defs><mask id="cres"><rect width="118" height="92" fill="#fff"/><circle cx="44" cy="34" r="19" fill="#000"/></mask></defs>
+  <circle cx="34" cy="40" r="22" fill="#f3cf6b" mask="url(#cres)"/>
+  ${star(60,24,4.5,"#f3cf6b",1,"tw",0)}${star(20,14,2.6,"#fff",.85,"tw",.7)}${star(70,58,2.2,"#fff",.7,"tw",1.4)}${star(8,62,2,"#fff",.6,"tw",2.1)}${star(66,8,1.8,"#fff",.7,"tw",1)}${star(48,74,1.6,"#f3cf6b",.8,"tw",1.8)}
+  <g class="sway"><line x1="96" y1="0" x2="96" y2="22" stroke="#f3cf6b" stroke-width="1.2"/>
+  <g transform="translate(96 22)">
+    <path d="M-6 0h12l-2 4h-8z" fill="#d9a93d"/>
+    <path d="M-9 4h18l-3 26h-12z" fill="#f3cf6b" opacity=".95"/>
+    <path d="M-5 8h10l-2 18h-6z" fill="#fff4cf"/>
+    <path d="M-6 30h12l-2 4h-8z" fill="#d9a93d"/>
+    <circle cy="38" r="1.8" fill="#f3cf6b"/>
+    <circle cy="17" r="9" fill="#ffe9a8" opacity=".35" class="glow"/>
+  </g></g></svg>`;
+}
+function snowflake(x,y,r,op,delay=0){let l="";for(let i=0;i<6;i++){const a=Math.PI/3*i,dx=r*Math.cos(a),dy=r*Math.sin(a);l+=`<line x1="${x}" y1="${y}" x2="${(x+dx).toFixed(1)}" y2="${(y+dy).toFixed(1)}"/>`}return `<g class="flake" style="animation-delay:${delay}s" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity="${op}">${l}</g>`}
+function xmasSvg(){
+  return `<svg class="deco" viewBox="0 0 112 96" aria-hidden="true">
+  ${snowflake(14,22,7,.75,0)}${snowflake(36,64,5,.55,1.3)}${snowflake(8,74,4,.5,2.4)}${snowflake(42,16,3.5,.6,.8)}
+  <rect x="68" y="84" width="10" height="12" fill="#7a4a2a"/>
+  <path d="M73 14 L96 46 H86 L102 68 H90 L106 88 H40 L56 68 H44 L60 46 H50 Z" fill="#1f6b45"/>
+  <path d="M73 14 L96 46 H86 L102 68 H90 L106 88 H73 Z" fill="#185a39"/>
+  <path d="M58 52 Q73 60 88 50 M52 74 Q74 84 96 72" stroke="#ffd877" stroke-width="1.4" fill="none" opacity=".9"/>
+  <circle class="lt" style="animation-delay:0s" cx="64" cy="58" r="2.6" fill="#ff5a6e"/><circle class="lt" style="animation-delay:.5s" cx="82" cy="62" r="2.6" fill="#fff"/><circle class="lt" style="animation-delay:1s" cx="58" cy="80" r="2.6" fill="#ffd877"/><circle class="lt" style="animation-delay:1.5s" cx="76" cy="78" r="2.6" fill="#ff5a6e"/><circle class="lt" style="animation-delay:.25s" cx="94" cy="80" r="2.6" fill="#fff"/><circle class="lt" style="animation-delay:.75s" cx="72" cy="40" r="2.2" fill="#ffd877"/>
+  <circle cx="73" cy="12" r="12" fill="#ffd877" opacity=".25" class="glow"/>
+  ${star(73,12,8,"#ffd877",1,"tw big",0)}
+  ${star(30,40,2.2,"#fff",.8,"tw",.6)}${star(54,10,1.8,"#ffd877",.9,"tw",1.5)}${star(22,56,1.6,"#fff",.7,"tw",2.2)}
+  </svg>`;
+}
+function firework(cx,cy,r,col,cls){let l="";for(let i=0;i<12;i++){const a=Math.PI/6*i,x1=cx+r*.35*Math.cos(a),y1=cy+r*.35*Math.sin(a),x2=cx+r*Math.cos(a),y2=cy+r*Math.sin(a);l+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="1.4" fill="${col}" stroke="none"/>`}return `<g class="fw ${cls}" stroke="${col}" stroke-width="1.6" stroke-linecap="round">${l}<circle cx="${cx}" cy="${cy}" r="2" fill="${col}" stroke="none"/></g>`}
+function nySvg(){
+  return `<svg class="deco" viewBox="0 0 126 96" aria-hidden="true">
+  ${firework(86,30,22,"#ffd166","fw1")}${firework(40,22,14,"#ff7ab6","fw2")}${firework(108,66,13,"#7ee0ff","fw3")}
+  <rect x="20" y="62" width="5" height="9" rx="1" fill="#ffd166" transform="rotate(25 22 66)"/>
+  <rect x="58" y="74" width="5" height="9" rx="1" fill="#ff7ab6" transform="rotate(-30 60 78)"/>
+  <rect x="70" y="56" width="4" height="7" rx="1" fill="#7ee0ff" transform="rotate(50 72 60)"/>
+  <circle cx="34" cy="80" r="2.2" fill="#a78bfa"/><circle cx="50" cy="52" r="1.8" fill="#ffd166"/>
+  <circle cx="18" cy="40" r="1.6" fill="#7ee0ff"/><circle cx="64" cy="10" r="1.6" fill="#ffd166"/><circle cx="96" cy="88" r="1.8" fill="#ff7ab6"/><circle cx="118" cy="40" r="1.5" fill="#ffd166"/><circle cx="12" cy="88" r="1.5" fill="#ff7ab6"/>
+  <rect x="88" y="78" width="4" height="7" rx="1" fill="#a78bfa" transform="rotate(-20 90 82)"/>
+  </svg>`;
+}
+const THEMES={
+  1:{cls:"th-ny",tag:"Happy New Year 2027",svg:nySvg},
+  3:{cls:"th-eid",tag:"Ramadan · Eid 10 Mar",svg:eidSvg},
+  9:{cls:"th-onam",tag:"Onam · 11–14 Sep",svg:()=>pookalam()+leafSvg()},
+  12:{cls:"th-xmas",tag:"Christmas · 25 Dec",svg:xmasSvg},
+};
+
+/* ---------- Calendar ---------- */
+function renderMonths(){
+  let h="";
+  for(let m=1;m<=12;m++){
+    const first=D[key(m,1)].w, n=new Date(Y,m,0).getDate();
+    let offs=0,cells="";
+    WD.forEach((w,i)=>cells+=`<div class="wd${i===0?" sun":""}">${w.slice(0,2)}</div>`);
+    for(let i=0;i<first;i++)cells+=`<div></div>`;
+    const items=[];
+    for(let d=1;d<=n;d++){
+      const o=D[key(m,d)];
+      if(o.stateOff)offs++;
+      const lab=[...o.s,...o.c,...o.g].length?[...new Set([...o.s,...o.c,...o.g])].join(", "):weekendLabel(o);
+      cells+=`<button class="day ${o.cls}${o.ret.length?" ret":""}" data-k="${o.k}" aria-label="${esc(fmtLong(o)+(lab?": "+lab:""))}">${d}</button>`;
+      if(o.s.length||o.c.length||o.g.length||o.ret.length){
+        const col=o.s.length?"var(--red)":o.g.length?"var(--green)":o.c.length?"var(--orange)":"var(--violet)";
+        const names=o.s.length?o.s:o.g.length?o.g:o.c.length?o.c:o.ret.map(r=>"Retirement: "+r.n);
+        items.push(`<li data-k="${o.k}" style="cursor:pointer"><span class="dd">${d}</span><span class="dot" style="background:${col}"></span><span class="nm">${esc(names.join(" / "))}</span></li>`);
+      }
+    }
+    const T=THEMES[m];
+    h+=T?`<article class="month th ${T.cls}" id="m-${m}"><div class="mhead">${T.svg()}<span class="tagline">${T.tag}</span><h2>${MN[m-1]}</h2><small>${offs} state off days</small></div>`
+        :`<article class="month" id="m-${m}"><div class="mhead"><h2>${MN[m-1]}</h2><small>${offs} state off days</small></div>`;
+    h+=`<div class="grid">${cells}</div><ul class="mlist">${items.join("")||'<li class="none">No listed holidays</li>'}</ul></article>`;
+  }
+  $("#months").innerHTML=h;
+}
+
+/* ---------- Holiday list ---------- */
+let hFilter="all";
+function renderList(){
+  let h="",cur=0;
+  ALL.forEach(o=>{
+    const has={s:o.s.length>0,c:o.c.length>0,g:o.g.length>0};
+    if(!(has.s||has.c||has.g))return;
+    if(hFilter!=="all"&&!has[hFilter])return;
+    if(o.m!==cur){cur=o.m;h+=`<div class="mgroup">${MN[o.m-1]}</div>`}
+    const names=merged(o,hFilter==="all"?["s","g","c"]:[hFilter]).map(e=>e.name);
+    const tags=(has.s?'<span class="tag s">State</span>':'')+(has.c?'<span class="tag c">Central</span>':'')+(has.g?'<span class="tag g">RH</span>':'');
+    h+=`<div class="row" data-k="${o.k}"><div class="date-tile ${tileBg(o)}"><b>${o.d}</b><i>${WD[o.w]}</i></div><div class="t"><b>${esc(names[0])}</b>${names.length>1?`<small>${esc(names.slice(1).join(" · "))}</small>`:`<small>${WDL[o.w]}${o.sun?" (also Sunday)":o.sat2?" (also 2nd Saturday)":""}</small>`}</div><div class="tags">${tags}</div></div>`;
+  });
+  $("#hlist").innerHTML=h||'<div class="row">Nothing to show.</div>';
+}
+$("#hfilters").addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  hFilter=b.dataset.f;
+  document.querySelectorAll("#hfilters .chip").forEach(c=>c.classList.toggle("on",c===b));
+  renderList();
+});
+
+/* ---------- Long breaks ---------- */
+function computeBreaks(inclC){
+  const off=ALL.map(o=>o.stateOff||(inclC&&o.c.length>0));
+  const named=ALL.map(o=>o.s.length>0||(inclC&&o.c.length>0));
+  const n=off.length;let out=[];
+  for(let i=0;i<n;i++){
+    if(i>0&&off[i-1])continue; // window must start at the beginning of an off-run or a leave day
+    let leave=0;
+    for(let j=i;j<n&&j<i+16;j++){
+      if(!off[j])leave++;
+      if(leave>3)break;
+      if(j+1<n&&off[j+1])continue; // extend to the end of an off-run
+      if(!off[j])continue;          // don't end on a leave day
+      if(!off[i]&&!(i+1<n&&off[i+1]))continue;
+      const len=j-i+1, offc=len-leave;
+      let hasNamed=false;for(let x=i;x<=j;x++)if(named[x])hasNamed=true;
+      if(len>=3&&hasNamed&&(leave===0||offc/leave>=2))out.push({s:i,e:j,leave,len});
+    }
+  }
+  // drop dominated options
+  out=out.filter(a=>!out.some(b=>b!==a&&b.s<=a.s&&b.e>=a.e&&b.leave<=a.leave&&b.len>a.len));
+  out.sort((a,b)=>a.s-b.s||a.leave-b.leave);
+  // cluster overlapping options
+  const cl=[];
+  out.forEach(b=>{const c=cl[cl.length-1];if(c&&b.s<=c.e+1){c.opts.push(b);c.e=Math.max(c.e,b.e)}else cl.push({s:b.s,e:b.e,opts:[b]})});
+  cl.forEach(c=>{
+    const best={};c.opts.forEach(o=>{if(!best[o.leave]||best[o.leave].len<o.len)best[o.leave]=o});
+    let opts=Object.values(best).sort((a,b)=>a.leave-b.leave);
+    opts=opts.filter((o,i)=>i===0||o.len>opts[i-1].len);
+    c.opts=opts;c.max=Math.max(...opts.map(o=>o.len));
+  });
+  return {clusters:cl,off};
+}
+function renderBreaks(){
+  const inclC=$("#inclC").checked;
+  const {clusters,off}=computeBreaks(inclC);
+  let h="";
+  clusters.forEach(c=>{
+    const names=[];for(let x=c.s;x<=c.e;x++){const o=ALL[x];o.s.forEach(n=>names.push(n));if(inclC&&!o.s.length)o.c.forEach(n=>names.push(n))}
+    const uniq=[...new Set(names)];
+    const a=ALL[c.opts[0].s];
+    const title=uniq.length>2?`${uniq.slice(0,2).join(", ")} +${uniq.length-2}`:uniq.join(" & ");
+    h+=`<div class="bk"><h3>${MN[a.m-1]} · ${esc(title)}${c.opts.some(o=>o.leave===0)?' <span class="badge0">No leave needed</span>':''}</h3><div class="why">Up to ${c.max} days off in a row</div>`;
+    c.opts.forEach(o=>{
+      const A=ALL[o.s],B=ALL[o.e];
+      let strip="",rhUsable=0;
+      for(let x=o.s;x<=o.e;x++){
+        const d=ALL[x];
+        if(off[x]){strip+=`<span class="${d.stateOff?"o":"oc"}" title="${esc(fmt(d))}">${d.d}<i>${WD[d.w].slice(0,2)}</i></span>`}
+        else{const rh=d.g.length>0;if(rh)rhUsable++;strip+=`<span class="l${rh?" rh":""}" title="${esc(fmt(d)+(rh?" — RH: "+d.g.join(", "):" — take leave"))}">${d.d}<i>${WD[d.w].slice(0,2)}</i></span>`}
+      }
+      const leaveTxt=o.leave===0?"No leave":`${o.leave} leave day${o.leave>1?"s":""}`;
+      const rhTxt=rhUsable?` · ${rhUsable} can be an RH`:"";
+      h+=`<div class="opt" data-s="${o.s}" data-e="${o.e}" role="button" tabindex="0" title="Show this break on the calendar"><div class="big">${o.len} days<small>${leaveTxt}</small></div><div class="rng">${fmt(A)} → ${fmt(B)}<small>${o.leave===0?"Already continuous":`Take ${leaveTxt.toLowerCase()}${rhTxt}`}</small></div><div class="strip">${strip}</div><span class="go">View on calendar ›</span></div>`;
+    });
+    h+=`</div>`;
+  });
+  $("#blist").innerHTML=h;
+}
+$("#inclC").addEventListener("change",renderBreaks);
+
+function openBreak(si,ei){
+  const inclC=$("#inclC").checked;
+  const isOff=o=>o.stateOff||(inclC&&o.c.length>0);
+  const go=()=>{
+    clearRange();
+    for(let x=si;x<=ei;x++){const o=ALL[x];const el=document.querySelector(`.day[data-k="${o.k}"]`);if(el){el.classList.add("rng");if(!isOff(o))el.classList.add("lv")}}
+    document.getElementById("m-"+ALL[si].m).scrollIntoView({behavior:"smooth",block:"start"});
+    const A=ALL[si],B=ALL[ei];
+    let leave=0,rh=0,rows="";
+    for(let x=si;x<=ei;x++){
+      const o=ALL[x],off=isOff(o);
+      if(!off){leave++;if(o.g.length)rh++}
+      const nm=merged(o).map(e=>e.name);
+      const what=off?(nm.length?nm[0]:(o.sun?"Sunday":o.sat2?"Second Saturday":"Holiday")):(o.g.length?"Use RH: "+o.g.join(", "):"Take leave");
+      const tag=off?(o.stateOff?"State holiday":"Central holiday"):(o.g.length?"Restricted holiday — use RH or leave":"Working day — leave needed");
+      const cls=off?(o.stateOff?"off":"offc"):("lv"+(o.g.length?" rh":""));
+      rows+=`<div class="blist-day" data-day="${o.k}"><div class="bd ${cls}">${o.d}<i>${WD[o.w]}</i></div><div><b>${esc(what)}</b><small>${tag}</small></div></div>`;
+    }
+    const len=ei-si+1;
+    $("#sheet").innerHTML=`<div class="grab"></div>
+    <div class="sh-top"><div class="bigtile bg-s"><b>${len}</b><i>days</i></div>
+    <div><h3>${fmt(A)} → ${fmt(B)}</h3><p>${leave?`${leave} leave day${leave>1?"s":""}${rh?` · ${rh} can be an RH`:""}`:"No leave needed"}</p></div>
+    <button class="close" id="xclose" aria-label="Close">×</button></div>
+    <div class="items">${rows}</div>
+    <div class="shnav"><button id="backB">‹ Back to suggestions</button><button id="closeB">Close</button></div>`;
+    $("#scrim").classList.add("on");document.body.classList.add("noscroll");sheetK=-1;
+    $("#xclose").onclick=closeSheet;$("#closeB").onclick=closeSheet;
+    $("#backB").onclick=()=>{closeSheet();clearRange();location.hash="breaks"};
+    document.querySelectorAll("#sheet .blist-day").forEach(r=>r.onclick=()=>{openDay(+r.dataset.day);highlight(+r.dataset.day,false)});
+  };
+  if(currentView()!=="calendar"){skipTop=true;location.hash="calendar";setTimeout(go,80)}else go();
+}
+function clearRange(){document.querySelectorAll(".day.rng").forEach(x=>x.classList.remove("rng","lv"))}
+$("#blist").addEventListener("click",e=>{const t=e.target.closest(".opt");if(t)openBreak(+t.dataset.s,+t.dataset.e)});
+$("#blist").addEventListener("keydown",e=>{const t=e.target.closest(".opt");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openBreak(+t.dataset.s,+t.dataset.e)}});
+
+/* ---------- Retirements ---------- */
+function renderRet(){
+  let h="",cur=0;
+  RET.forEach(([m,d,n,des,pl])=>{
+    const o=D[key(m,d)];
+    if(m!==cur){cur=m;h+=`<div class="mgroup">${MN[m-1]}</div>`}
+    h+=`<div class="row" data-k="${o.k}"><div class="date-tile bg-v"><b>${d}</b><i>${WD[o.w]}</i></div><div class="t"><b>${esc(n)}</b><small>${esc(des)} · ${esc(pl)}</small></div>${o.stateOff?'<div class="tags"><span class="tag s">Holiday</span></div>':''}</div>`;
+  });
+  $("#rlist").innerHTML=h;
+}
+
+/* ---------- Day sheet ---------- */
+let sheetK=null;
+function openDay(k){
+  const o=D[k];if(!o)return;sheetK=k;
+  const items=[];
+  const SW={s:"r",c:"o",g:"g"};
+  merged(o).forEach(e=>items.push([SW[e.types[0]],"",e.name,"",chips(e.types)]));
+  if(o.sun||o.sat2)items.push(["r",o.s.length?"Weekly state holiday":"State holiday",o.sun?"Sunday":"Second Saturday","",chips(["s"])]);
+  o.ret.forEach(r=>items.push(["v","Retirement",`${r.n} — ${r.des}`,r.pl,""]));
+  const bg=tileBg(o)||"";
+  const status=o.stateOff?"State holiday — office closed":o.g.length?"Restricted holiday (optional)":o.c.length?"Central Government holiday":"Working day";
+  $("#sheet").innerHTML=`<div class="grab"></div>
+  <div class="sh-top"><div class="bigtile ${bg}" style="${bg?"":"background:var(--soft);color:var(--ink)"}"><b>${o.d}</b><i>${MS[o.m-1]}</i></div>
+  <div><h3>${WDL[o.w]}${k===TODAY_K?'<span class="todaypill">Today</span>':''}</h3><p>${o.d} ${MN[o.m-1]} ${Y} · ${status}</p></div>
+  <button class="close" id="xclose" aria-label="Close">×</button></div>
+  <div class="items">${items.length?items.map(([c,t,n,sub,ch])=>`<div class="item"><i class="sw ${c}"></i><div><b>${esc(n)}</b>${ch?`<div class="ichips">${ch}</div>`:""}${t||sub?`<small>${t}${t&&sub?" · ":""}${sub?esc(sub):""}</small>`:""}</div></div>`).join(""):'<div class="item"><div><b>No holidays</b><small>Regular working day</small></div></div>'}</div>
+  <div class="shnav"><button id="prevD"${o.idx===0?" disabled":""}>‹ Previous day</button><button id="nextD"${o.idx===ALL.length-1?" disabled":""}>Next day ›</button></div>`;
+  $("#scrim").classList.add("on");document.body.classList.add("noscroll");
+  $("#xclose").onclick=closeSheet;
+  $("#prevD").onclick=()=>{if(o.idx>0){const p=ALL[o.idx-1];openDay(p.k);highlight(p.k,false)}};
+  $("#nextD").onclick=()=>{if(o.idx<ALL.length-1){const p=ALL[o.idx+1];openDay(p.k);highlight(p.k,false)}};
+}
+function closeSheet(){$("#scrim").classList.remove("on");document.body.classList.remove("noscroll");sheetK=null}
+window.addEventListener("hashchange",()=>{if(location.hash!=="#calendar")clearRange()});
+$("#scrim").addEventListener("click",e=>{if(e.target.id==="scrim")closeSheet()});
+document.addEventListener("keydown",e=>{
+  if(!sheetK)return;
+  if(e.key==="Escape")closeSheet();
+  if(sheetK<0)return;
+  if(e.key==="ArrowRight"&&$("#nextD"))$("#nextD").click();
+  if(e.key==="ArrowLeft"&&$("#prevD"))$("#prevD").click();
+});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-k]");
+  if(!t||t.closest("#sheet"))return;
+  if(t.closest("#results"))return;
+  openDay(+t.dataset.k);
+});
+
+function highlight(k,scroll=true){
+  document.querySelectorAll(".day.hit").forEach(x=>x.classList.remove("hit"));
+  const el=document.querySelector(`.day[data-k="${k}"]`);
+  if(!el)return;
+  void el.offsetWidth;el.classList.add("hit");
+  if(scroll)document.getElementById("m-"+D[k].m).scrollIntoView({behavior:"smooth",block:"start"});
+}
+function goTo(k){
+  if(currentView()!=="calendar"){skipTop=true;location.hash="calendar";}
+  setTimeout(()=>{highlight(k);openDay(k)},80);
+}
+
+/* ---------- Search ---------- */
+const monIdx=s=>{s=s.toLowerCase().slice(0,3);const i=MS.findIndex(m=>m.toLowerCase()===s);return i>=0?i+1:0};
+function parseDate(q){
+  q=q.trim().toLowerCase().replace(/(\d)(st|nd|rd|th)\b/g,"$1").replace(/,/g," ").replace(/\s+/g," ");
+  let m,d,r;
+  if(r=q.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)){if(+r[1]!==Y)return null;m=+r[2];d=+r[3]}
+  else if(r=q.match(/^(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?$/)){d=+r[1];m=+r[2];if(r[3]&&!/^(27|2027)$/.test(r[3]))return null}
+  else if(r=q.match(/^(\d{1,2}) ([a-z]+)(?: (\d{4}))?$/)){d=+r[1];m=monIdx(r[2]);if(r[3]&&+r[3]!==Y)return null}
+  else if(r=q.match(/^([a-z]+) (\d{1,2})(?: (\d{4}))?$/)){m=monIdx(r[1]);d=+r[2];if(r[3]&&+r[3]!==Y)return null}
+  else return null;
+  return D[key(m,d)]?key(m,d):null;
+}
+let resKeys=[],act=-1;
+function search(q){
+  const box=$("#results");
+  q=q.trim();
+  if(!q){box.classList.remove("on");return}
+  const out=[];
+  const k=parseDate(q);
+  if(k)out.push(k);
+  // month only
+  const mo=/^[a-z]+$/i.test(q)&&q.length>=3?monIdx(q):0;
+  if(mo&&MN[mo-1].toLowerCase().startsWith(q.toLowerCase()))ALL.filter(o=>o.m===mo&&(o.s.length||o.c.length||o.g.length)).forEach(o=>out.push(o.k));
+  const ql=q.toLowerCase();
+  if(ql.length>=2&&!k)ALL.forEach(o=>{
+    const hay=[...o.s,...o.c,...o.g,...o.ret.map(r=>r.n)].join(" | ").toLowerCase();
+    if(hay.includes(ql)&&!out.includes(o.k))out.push(o.k);
+  });
+  resKeys=out.slice(0,40);act=resKeys.length?0:-1;
+  if(!resKeys.length){box.innerHTML=`<div class="empty">No match in 2027. Try “15/08”, “2 Oct”, “Onam” or “Christmas”.</div>`}
+  else box.innerHTML=resKeys.map((k,i)=>{
+    const o=D[k];const names=merged(o).map(e=>e.name);
+    const label=names.length?names.join(" / "):o.ret.length?"Retirement: "+o.ret.map(r=>r.n).join(", "):(o.sun||o.sat2)?weekendLabel(o)+" — State holiday":"Working day";
+    const col=o.cls==="s"||o.cls==="wk"?"r":o.cls==="c"?"o":o.cls==="g"?"g":"";
+    return `<button data-i="${i}" class="${i===act?"act":""}"><span class="d">${fmt(o)}</span>${col?`<i class="sw ${col}"></i>`:'<i class="sw" style="background:var(--line)"></i>'}<span class="n">${esc(label)}</span></button>`;
+  }).join("");
+  box.classList.add("on");
+}
+$("#q").addEventListener("input",e=>search(e.target.value));
+$("#q").addEventListener("focus",e=>search(e.target.value));
+$("#q").addEventListener("keydown",e=>{
+  const box=$("#results");
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!resKeys.length)return;act=(act+(e.key==="ArrowDown"?1:-1)+resKeys.length)%resKeys.length;box.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("act",i===act))}
+  if(e.key==="Enter"&&act>=0){e.preventDefault();pick(resKeys[act])}
+  if(e.key==="Escape"){box.classList.remove("on")}
+});
+$("#results").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(resKeys[+b.dataset.i])});
+const outsideEvt=window.PointerEvent?"pointerdown":"touchstart";
+document.addEventListener(outsideEvt,e=>{if(!e.target.closest(".search"))$("#results").classList.remove("on")},{passive:true});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#results").classList.remove("on")});
+function pick(k){$("#results").classList.remove("on");$("#q").blur();goTo(k)}
+function goPicker(){
+  const v=$("#picker").value;if(!v)return;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){const k=parseDate(v);if(k)goTo(k);else toast("Enter a date like 15/08/2027");return}
+  const[yy,mm,dd]=v.split("-").map(Number);
+  if(yy!==Y||!D[key(mm,dd)]){$("#q").value="";search("");return}
+  goTo(key(mm,dd));
+}
+const pk=$("#picker");
+const isChromium=!!window.chrome&&!/Firefox|FxiOS/.test(navigator.userAgent);
+pk.addEventListener("click",()=>{if(isChromium&&typeof pk.showPicker==="function"){try{pk.showPicker()}catch(e){}}});
+pk.addEventListener("change",goPicker);
+pk.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();goPicker()}});
+$("#gobtn").addEventListener("click",e=>{e.preventDefault();goPicker()});
+
+/* ---------- Views ---------- */
+const VIEWS=["calendar","holidays","breaks","retirements"];
+function currentView(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:"calendar"}
+function showView(){
+  const v=currentView();
+  VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+}
+let skipTop=false;
+window.addEventListener("hashchange",()=>{showView();if(!skipTop)window.scrollTo({top:0});skipTop=false});
+
+
+/* ---------- Context menu ---------- */
+const menu=$("#cmenu"),mbtn=$("#menubtn");
+function openMenu(x,y){
+  menu.classList.add("on");
+  const w=menu.offsetWidth,h=menu.offsetHeight,vw=innerWidth,vh=innerHeight;
+  menu.style.left=Math.max(12,Math.min(x,vw-w-12))+"px";
+  menu.style.top=Math.max(12,Math.min(y,vh-h-12))+"px";
+  mbtn.setAttribute("aria-expanded","true");
+  menu.querySelector("a,button").focus({preventScroll:true});
+}
+function closeMenu(){menu.classList.remove("on");mbtn.setAttribute("aria-expanded","false")}
+mbtn.addEventListener("click",e=>{e.stopPropagation();if(menu.classList.contains("on"))return closeMenu();const r=mbtn.getBoundingClientRect();menu.classList.add("on");openMenu(r.right-menu.offsetWidth,r.bottom+8)});
+document.addEventListener(outsideEvt,e=>{if(!e.target.closest("#cmenu")&&!e.target.closest("#menubtn"))closeMenu()},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+window.addEventListener("resize",closeMenu);
+// right-click / long-press on the page opens the same menu
+document.addEventListener("contextmenu",e=>{
+  if(e.target.closest("input,textarea,.sheet"))return;
+  e.preventDefault();openMenu(e.clientX,e.clientY);
+});
+menu.addEventListener("keydown",e=>{
+  const items=[...menu.querySelectorAll("a,button")],i=items.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"){e.preventDefault();items[(i+1)%items.length].focus()}
+  if(e.key==="ArrowUp"){e.preventDefault();items[(i-1+items.length)%items.length].focus()}
+});
+let toastT;
+function toast(msg,ms=3500){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),ms)}
+
+const inClaudeViewer=()=>!!(window.claude&&typeof window.claude.use==="function");
+$("#mPdf").addEventListener("click",e=>{
+  closeMenu();
+  if(inClaudeViewer()){e.preventDefault();toast("The PDF opens from the calendar file itself — open Holiday_Calendar_2027.html with 2027.pdf in the same folder.",7000);return}
+  toast("Opening 2027.pdf…");
+});
+$("#mPrint").addEventListener("click",()=>{closeMenu();try{window.print()}catch(e){toast("Printing isn't available here — open the HTML file in your browser to print.")}});
+$("#mNow").addEventListener("click",()=>{closeMenu();goCurrentMonth(true)});
+
+/* ---------- Phone calendar (.ics) ---------- */
+const CAL_NAME="KSWAN Calendar 2027";
+function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
+function icsFold(line){ // fold to 75 octets
+  const enc=new TextEncoder();if(enc.encode(line).length<=75)return line;
+  let out="",cur="";
+  for(const ch of line){if(enc.encode(cur+ch).length>(out?74:75)){out+=(out?"\r\n ":"")+cur;cur=ch}else cur+=ch}
+  return out+"\r\n "+cur;
+}
+const pad=n=>String(n).padStart(2,"0");
+function ymd(o){return `${Y}${pad(o.m)}${pad(o.d)}`}
+function nextYmd(o){const n=new Date(Y,o.m-1,o.d+1);return `${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}`}
+function buildICS(){
+  const now=new Date(),stamp=`${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//KSWAN//Holiday Calendar 2027//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "X-WR-CALNAME:"+CAL_NAME,"NAME:"+CAL_NAME,"X-WR-CALDESC:Kerala State\\, Central and Restricted holidays 2027","X-WR-TIMEZONE:Asia/Kolkata"];
+  const TN={s:"State holiday",c:"Central Govt holiday",g:"Restricted holiday"};
+  let n=0;
+  const ev=(o,summary,desc,cat)=>{n++;L.push("BEGIN:VEVENT",`UID:kswan2027-${ymd(o)}-${n}@kswan-calendar`,"DTSTAMP:"+stamp,
+    `DTSTART;VALUE=DATE:${ymd(o)}`,`DTEND;VALUE=DATE:${nextYmd(o)}`,"SUMMARY:"+icsEsc(summary),"DESCRIPTION:"+icsEsc(desc),
+    "CATEGORIES:"+icsEsc(cat),"TRANSP:TRANSPARENT","END:VEVENT")};
+  ALL.forEach(o=>{
+    merged(o).forEach(e=>{
+      const types=e.types.map(t=>TN[t]);
+      const short=e.types.map(t=>({s:"State",c:"Central",g:"RH"})[t]).join(" · ");
+      ev(o,`${e.name} (${short})`,`${types.join(", ")} — ${CAL_NAME}`,types[0]);
+    });
+    if(o.sat2&&!o.s.length)ev(o,"Second Saturday (State holiday)",`State holiday — ${CAL_NAME}`,"State holiday");
+    o.ret.forEach(r=>ev(o,`Retirement: ${r.n}`,`${r.des}, ${r.pl}`,"Retirement"));
+  });
+  L.push("END:VCALENDAR");
+  return L.map(icsFold).join("\r\n")+"\r\n";
+}
+$("#mIcs").addEventListener("click",()=>{
+  closeMenu();
+  if(inClaudeViewer()){toast("Calendar files can't be downloaded inside Claude. Open Holiday_Calendar_2027.html in your phone's browser, or use KSWAN_Calendar_2027.ics.",8000);return}
+  const ics=buildICS(),fname="KSWAN_Calendar_2027.ics";
+  const ua=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  try{
+    const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"});
+    if(window.navigator&&window.navigator.msSaveOrOpenBlob){window.navigator.msSaveOrOpenBlob(blob,fname)}
+    else{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");a.href=url;a.download=fname;a.rel="noopener";a.style.display="none";
+      document.body.appendChild(a);a.click();
+      setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},8000);
+    }
+    toast(isIOS?"Tap the downloaded file, then “Add All” to save the holidays to your iPhone calendar."
+      :/Android/i.test(ua)?"Downloaded — open KSWAN_Calendar_2027.ics and choose your calendar app to import."
+      :"Downloaded KSWAN_Calendar_2027.ics — open it to add to your calendar.",7000);
+  }catch(e){toast("Couldn't start the download here. Open the calendar file in your phone's browser and try again.",6000)}
+});
+
+/* ---------- Current month on load ---------- */
+const NOW=new Date(),NOW_IN_YEAR=NOW.getFullYear()===Y,CUR_M=NOW.getMonth()+1;
+const TODAY_K=key(CUR_M,NOW.getDate());
+function markCurrent(){
+  const card=document.getElementById("m-"+CUR_M);if(!card)return;
+  card.classList.add("current");
+  const h2=card.querySelector(".mhead h2");
+  if(h2&&!h2.querySelector(".curbadge"))h2.insertAdjacentHTML("beforeend",`<span class="curbadge">${NOW_IN_YEAR?"This month":"Current month"}</span>`);
+  const t=document.querySelector(`.day[data-k="${TODAY_K}"]`);
+  if(t){t.classList.add("today");t.setAttribute("aria-current","date");t.title=NOW_IN_YEAR?"Today":"Today's date in 2027"}
+  $("#mNowSub").textContent=`${MN[CUR_M-1]} ${Y}`;
+}
+function goCurrentMonth(smooth){
+  if(currentView()!=="calendar"){skipTop=true;location.hash="calendar"}
+  setTimeout(()=>{const c=document.getElementById("m-"+CUR_M);if(c)c.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"})},60);
+}
+
+renderMonths();markCurrent();renderList();renderBreaks();renderRet();showView();
+// On load: open on the current month
+if(currentView()==="calendar")window.addEventListener("load",()=>setTimeout(()=>goCurrentMonth(true),250));
+</script>
+</body>
+</html>
