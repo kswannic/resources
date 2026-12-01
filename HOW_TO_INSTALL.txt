@@ -1,0 +1,54 @@
+KSWAN Calendar 2027 — NIC Keralam Staff Welfare Association
+=============================================================
+
+WHAT'S IN THIS FOLDER
+  index.html               Home page (monthly summary, notes, install button)
+  2027.html                Full holiday calendar with notes
+  2027.pdf                 Printable A4 calendar
+  KSWAN_Calendar_2027.ics  All holidays for phone calendars
+  app.js, app.css          Notes, reminders, export/import, install
+  manifest.webmanifest     App name, icons (makes it installable)
+  sw.js                    Offline support
+  icons/                   App icons
+
+Keep all files together in one folder.
+
+1) PUT IT ONLINE (needed to install as an app)
+   Copy the whole folder to any HTTPS website, for example the
+   office web server, GitHub Pages or Netlify. Then open
+   https://your-site/.../index.html
+
+   Opening index.html directly from your computer also works for viewing
+   and notes, but browsers only allow "Install app" from an https address.
+
+2) INSTALL ON A DEVICE
+   Android (Chrome / Samsung Internet): open the site, tap "Install app"
+     on the home page, or menu (⋮) > Install app / Add to Home screen.
+   iPhone / iPad (Safari): Share button > Add to Home Screen.
+   Windows / Mac (Chrome / Edge): click the install icon in the address
+     bar, or the "Install app" button on the home page.
+
+3) NOTES & SCHEDULES
+   Tap "+ Add note" (bottom right) or tap any day. Notes are saved in
+   this browser on this device only (local storage). Clearing browser
+   data deletes them — use Export to keep a backup.
+
+4) MOVE NOTES TO ANOTHER DEVICE OR BROWSER
+   Old device: My notes > Export  -> saves a .json file
+   New device: My notes > Import  -> choose that file -> Merge or Replace
+
+5) ADD NOTES TO YOUR PHONE CALENDAR
+   Tap the calendar icon on any note (or "Add to phone calendar" for all):
+   - iPhone / iPad / Mac: Apple Calendar (tap "Add All")
+   - Android: Google Calendar (opens with the event filled in), or
+     Samsung Calendar / other apps via the .ics file
+   - Outlook.com or Microsoft 365 (work / school)
+   - Any other app: Download .ics file
+   Reminder times are included in the .ics file. Google Calendar uses its
+   own default notification.
+
+6) REMINDERS
+   Turn on reminders and allow notifications. Reminders pop up while
+   the app (or a browser tab with it) is open or running in the
+   background. For alarms that ring even when the app is closed, use
+   "To phone calendar" to add your notes to the device's own calendar.

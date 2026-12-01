@@ -1,0 +1,25 @@
+{
+  "name": "KSWAN Calendar 2027",
+  "short_name": "KSWAN 2027",
+  "description": "Kerala State, Central and Restricted holidays for 2027, with personal notes, schedules and reminders. By NIC Keralam Staff Welfare Association.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#14284b",
+  "lang": "en-IN",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Holiday calendar", "short_name": "Calendar", "url": "./2027.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Add a note", "short_name": "Add note", "url": "./index.html#add-note", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "My notes", "short_name": "My notes", "url": "./2027.html#notes", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
