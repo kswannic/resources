@@ -143,6 +143,7 @@ main{padding:24px 0 40px}
 .ret .ev .t b{font-size:15px}
 .next{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:13.5px}
 .next b{color:var(--navy)}
+.next .dt,.next .dt b,.next .dt i{color:#fff!important}
 
 /* ---------- Action buttons ---------- */
 .actions{margin-top:38px}
@@ -458,7 +459,7 @@ function render(){
   let g="";WD.forEach((w,i)=>g+=`<div class="wd${i?"":" su"}">${w.slice(0,2)}</div>`);
   for(let i=0;i<days[0].w;i++)g+="<div></div>";
   const todayK=inYear?key(NOW.getMonth()+1,NOW.getDate()):-1;
-  days.forEach(o=>{const nm=merged(o).map(e=>e.name).join(", ")||(o.sun?"Sunday":o.sat2?"Second Saturday":"");g+=`<div class="d ${o.cls}${o.ret.length?" ret":""}${key(o.m,o.d)===todayK?" today":""}" role="button" tabindex="0" data-date="${Y}-${String(o.m).padStart(2,"0")}-${String(o.d).padStart(2,"0")}" title="${esc(o.d+" "+MS[m-1]+(nm?" — "+nm:"")+" · tap to add a note")}">${o.d}</div>`});
+  days.forEach(o=>{const nm=merged(o).map(e=>e.name).join(", ")||(o.sun?"Sunday":o.sat2?"Second Saturday":"");g+=`<div class="d ${o.cls}${o.ret.length?" ret":""}${key(o.m,o.d)===todayK?" today":""}" role="button" tabindex="0" data-date="${Y}-${String(o.m).padStart(2,"0")}-${String(o.d).padStart(2,"0")}" title="${esc(o.d+" "+MS[m-1]+(nm?" — "+nm:"")+" · tap to add or view notes")}">${o.d}</div>`});
   $("mg").innerHTML=g;
 
   // next holiday

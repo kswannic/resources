@@ -211,6 +211,8 @@ main{padding:18px 16px 60px}
 .curbadge::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.6s ease infinite}
 @keyframes blink{50%{opacity:.3}}
 .day.today{box-shadow:inset 0 0 0 2.5px var(--sel);font-weight:800;color:var(--sel)}
+.day.today.s,.day.today.c,.day.today.g{color:#fff}
+.day.today.wk{color:var(--red)}
 .day.today::before{content:"";position:absolute;top:-3px;right:-3px;bottom:-3px;left:-3px;border-radius:12px;border:2px solid var(--sel);opacity:0;animation:todayPulse 2.4s ease-out infinite;pointer-events:none}
 @keyframes todayPulse{0%{opacity:.7;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.day.today::before{animation:none}}

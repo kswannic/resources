@@ -49,6 +49,17 @@ select.ksn-in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 .ksn-hint{font-size:12px;color:var(--k-muted);margin-top:6px;line-height:1.4}
 .ksn-err{font-size:12.5px;color:var(--k-red);margin-top:6px;font-weight:600}
 
+/* Existing notes on the chosen date (inside the editor) */
+.ksn-exist{margin:-4px 0 16px;padding:12px;border-radius:14px;background:#f5f8ff;border:1px solid #dbe4fb}
+.ksn-exist .h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#1d4ed8;margin-bottom:8px}
+.ksn-ex{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;width:100%;text-align:left;border:1px solid #e0e7ff;background:#fff;border-radius:10px;padding:9px 12px 9px 16px;margin-top:6px;cursor:pointer;overflow:hidden}
+.ksn-ex::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#2563eb)}
+.ksn-ex:hover{border-color:#a5b4fc;background:#fafbff}
+.ksn-ex .t{font-weight:700;font-size:14px;color:#16202e;flex:1;min-width:0}
+.ksn-ex .m{font-size:12px;color:#667085}
+.ksn-ex .go{font-size:12.5px;font-weight:700;color:#1d4ed8;white-space:nowrap}
+.ksn-ex:focus-visible{outline:3px solid #93b4f5;outline-offset:2px}
+
 /* Buttons */
 .ksn-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;transition:background .15s,transform .1s}
 .ksn-btn:active{transform:scale(.98)}

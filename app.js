@@ -214,6 +214,7 @@
       '<div class="ksn-f"><span class="ksn-lbl">Type</span><div class="ksn-seg" role="group">' +
         '<button type="button" data-type="note">Note</button><button type="button" data-type="schedule">Schedule</button></div></div>' +
       '<div class="ksn-f"><label for="ksn-title">Title</label><input class="ksn-in" id="ksn-title" maxlength="140" autocomplete="off" placeholder="e.g. Team meeting, Pay electricity bill" value="' + esc(n.title) + '" autofocus><div class="ksn-err" id="ksn-terr" hidden>Please enter a title.</div></div>' +
+      '<div class="ksn-exist" id="ksn-exist" hidden></div>' +
       '<div class="ksn-row"><div class="ksn-f"><label for="ksn-date">Date</label><input class="ksn-in" type="date" id="ksn-date" value="' + esc(n.date) + '"></div>' +
       '<div class="ksn-f" id="ksn-tbox"><label for="ksn-time">Time</label><input class="ksn-in" type="time" id="ksn-time" value="' + esc(n.time || "10:00") + '"></div></div>' +
       '<div class="ksn-f"><label for="ksn-rem">Reminder</label><select class="ksn-in" id="ksn-rem"></select><div class="ksn-hint" id="ksn-rhint"></div></div>' +
@@ -247,7 +248,22 @@
     m.querySelectorAll("[data-type]").forEach(function (b) { b.addEventListener("click", function () { type = b.dataset.type; syncType(); }); });
     m.querySelectorAll("[data-color]").forEach(function (b) { b.addEventListener("click", function () { color = b.dataset.color; syncColor(); }); });
     rem.addEventListener("change", syncHint);
-    syncType(); syncColor();
+    var exBox = m.querySelector("#ksn-exist"), dateIn = m.querySelector("#ksn-date");
+    function syncExisting() {
+      var d = dateIn.value, others = /^\d{4}-\d{2}-\d{2}$/.test(d) ? byDate(d).filter(function (x) { return !ex || x.id !== ex.id; }) : [];
+      if (!others.length) { exBox.hidden = true; exBox.innerHTML = ""; return; }
+      exBox.hidden = false;
+      exBox.innerHTML = '<div class="h">' + ICON.note.replace('width="40" height="40"', 'width="16" height="16"') + " Already on " + esc(fmtDate(d)) + " (" + others.length + ")</div>" +
+        others.map(function (x) {
+          return '<button type="button" class="ksn-ex" data-open="' + esc(x.id) + '" style="--c:' + COLORS[x.color] + '"><span class="t">' + esc(x.title) + "</span>" +
+            '<span class="m">' + (x.time ? fmtTime(x.time) + " · " : "") + (x.type === "schedule" ? "Schedule" : "Note") + '</span><span class="go">View / edit ›</span></button>';
+        }).join("");
+      exBox.querySelectorAll("[data-open]").forEach(function (b) {
+        b.addEventListener("click", function () { var back = backFn; backFn = null; openEditor({ id: b.dataset.open, back: back }); });
+      });
+    }
+    dateIn.addEventListener("change", syncExisting); dateIn.addEventListener("input", syncExisting);
+    syncType(); syncColor(); syncExisting();
     function save() {
       var title = m.querySelector("#ksn-title").value.trim(), date = m.querySelector("#ksn-date").value;
       var err = m.querySelector("#ksn-terr");

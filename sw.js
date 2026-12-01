@@ -1,5 +1,5 @@
 /* KSWAN Calendar 2027 — offline support */
-const VERSION = "kswan2027-v2";
+const VERSION = "kswan2027-v3";
 const SHELL = [
   "./", "./index.html", "./2027.html", "./2027.pdf", "./app.js", "./app.css",
   "./manifest.webmanifest", "./KSWAN_Calendar_2027.ics",
